@@ -1,7 +1,7 @@
 import java.io.*;
 import java.util.*;
 
-class Main {
+public class Main {
 
     private static final int MAX_SIZE = 100_001;
 
