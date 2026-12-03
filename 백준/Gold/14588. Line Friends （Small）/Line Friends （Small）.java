@@ -70,42 +70,5 @@ class Main {
         if(li > rj || ri < lj) return false;
 
         return true;
-        // // case 1
-        // // --
-        // //  --
-        // if(li <= lj){
-        //     if(lj <= ri){
-        //         return true;
-        //     }
-        // }
-
-        // // case 2
-        // //  --
-        // // --
-        // if(li >= lj){
-        //     if(li <= rj){
-        //         return true;
-        //     }
-        // }
-
-        // // case 3
-        // // ---
-        // //  -
-        // if(li <= lj){
-        //     if(rj <= ri){
-        //         return true;
-        //     }
-        // }
-        
-        // // case 4
-        // //  -
-        // // ---
-        // if(lj <= li){
-        //     if(ri <= rj){
-        //         return true;
-        //     }
-        // }
-
-        // return false;
     }
 }
