@@ -69,42 +69,45 @@ class Main {
         int li = line[i][0], ri = line[i][1];
         int lj = line[j][0], rj = line[j][1];
 
-        // case 1
-        // --
-        //  --
-        if(li <= lj){
-            if(lj <= ri){
-                return true;
-            }
-        }
+        if(li > rj || ri < lj) return false;
 
-        // case 2
-        //  --
-        // --
-        if(li >= lj){
-            if(li <= rj){
-                return true;
-            }
-        }
+        return true;
+        // // case 1
+        // // --
+        // //  --
+        // if(li <= lj){
+        //     if(lj <= ri){
+        //         return true;
+        //     }
+        // }
 
-        // case 3
-        // ---
-        //  -
-        if(li <= lj){
-            if(rj <= ri){
-                return true;
-            }
-        }
+        // // case 2
+        // //  --
+        // // --
+        // if(li >= lj){
+        //     if(li <= rj){
+        //         return true;
+        //     }
+        // }
+
+        // // case 3
+        // // ---
+        // //  -
+        // if(li <= lj){
+        //     if(rj <= ri){
+        //         return true;
+        //     }
+        // }
         
-        // case 4
-        //  -
-        // ---
-        if(lj <= li){
-            if(ri <= rj){
-                return true;
-            }
-        }
+        // // case 4
+        // //  -
+        // // ---
+        // if(lj <= li){
+        //     if(ri <= rj){
+        //         return true;
+        //     }
+        // }
 
-        return false;
+        // return false;
     }
 }
