@@ -28,7 +28,7 @@ class Main {
         }
 
         for(int i = 1; i <= N; i++){
-            for(int j = 1; j <= N; j++){
+            for(int j = i + 1; j <= N; j++){
                 if(isFriendly(i, j)){
                     friendMap[i][j] = friendMap[j][i] = 1;
                 }
@@ -60,7 +60,7 @@ class Main {
             sb.append('\n');
         }
 
-        System.out.println(sb);
+        System.out.print(sb);
     }
 
     private static boolean isFriendly(int i, int j){
@@ -70,5 +70,42 @@ class Main {
         if(li > rj || ri < lj) return false;
 
         return true;
+        // // case 1
+        // // --
+        // //  --
+        // if(li <= lj){
+        //     if(lj <= ri){
+        //         return true;
+        //     }
+        // }
+
+        // // case 2
+        // //  --
+        // // --
+        // if(li >= lj){
+        //     if(li <= rj){
+        //         return true;
+        //     }
+        // }
+
+        // // case 3
+        // // ---
+        // //  -
+        // if(li <= lj){
+        //     if(rj <= ri){
+        //         return true;
+        //     }
+        // }
+        
+        // // case 4
+        // //  -
+        // // ---
+        // if(lj <= li){
+        //     if(ri <= rj){
+        //         return true;
+        //     }
+        // }
+
+        // return false;
     }
 }
