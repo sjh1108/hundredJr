@@ -21,8 +21,10 @@ class Main {
         }
 
         friendMap = new int[N+1][N+1];
-        for(int[] arr: friendMap){
-            Arrays.fill(arr, CAP);
+        for(int i = 1; i <= N; i++){
+            for(int j = 1; j <= N; j++){
+                friendMap[i][j] = CAP;
+            }
         }
 
         for(int i = 1; i <= N; i++){
@@ -35,11 +37,7 @@ class Main {
 
         for(int k = 1; k <= N; k++){
             for(int i = 1; i <= N; i++){
-                if(i == k) continue;
-
                 for(int j = 1; j <= N; j++){
-                    if(i == j || j == k) continue;
-
                     friendMap[i][j] = friendMap[j][i]
                                     = Math.min(
                                         friendMap[i][j], 
@@ -72,42 +70,5 @@ class Main {
         if(li > rj || ri < lj) return false;
 
         return true;
-        // // case 1
-        // // --
-        // //  --
-        // if(li <= lj){
-        //     if(lj <= ri){
-        //         return true;
-        //     }
-        // }
-
-        // // case 2
-        // //  --
-        // // --
-        // if(li >= lj){
-        //     if(li <= rj){
-        //         return true;
-        //     }
-        // }
-
-        // // case 3
-        // // ---
-        // //  -
-        // if(li <= lj){
-        //     if(rj <= ri){
-        //         return true;
-        //     }
-        // }
-        
-        // // case 4
-        // //  -
-        // // ---
-        // if(lj <= li){
-        //     if(ri <= rj){
-        //         return true;
-        //     }
-        // }
-
-        // return false;
     }
 }
