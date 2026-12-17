@@ -1,51 +1,59 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.StringTokenizer;
+import java.io.*;
+import java.util.*;
 
-public class Main {
+class Main {
+    private static int N, M;
+
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder sb = new StringBuilder();
 
-        int T = Integer.parseInt(br.readLine().trim());
+        int T = Integer.parseInt(br.readLine());
 
-        for (int tc = 0; tc < T; tc++) {
-            StringTokenizer st = new StringTokenizer(br.readLine());
-            int N = Integer.parseInt(st.nextToken());
-            int M = Integer.parseInt(st.nextToken());
-
-            long X = readNumber(br, M);
-            long Y = readNumber(br, M);
-
-            int[] wheel = new int[N];
+        StringTokenizer st;
+        while(T-- > 0){
             st = new StringTokenizer(br.readLine());
-            for (int i = 0; i < N; i++) {
-                wheel[i] = Integer.parseInt(st.nextToken());
+
+            N = Integer.parseInt(st.nextToken());
+            M = Integer.parseInt(st.nextToken());
+
+            int X = readNumber(new StringTokenizer(br.readLine()));
+            int Y = readNumber(new StringTokenizer(br.readLine()));
+
+            st = new StringTokenizer(br.readLine());
+            int[] arr = new int[N];
+            for(int i = 0; i < N; i++){
+                arr[i] = Integer.parseInt(st.nextToken());
             }
 
-            int count = 0;
-            for (int i = 0; i < N; i++) {
+            int cnt = 0;
+            for(int i = 0; i < N; i++){
                 long z = 0;
-                for (int k = 0; k < M; k++) {
-                    z = z * 10 + wheel[(i + k) % N];
+                for(int j = 0; j < M; j++){
+                    z *= 10;
+                    z += arr[(i + j) % N];
                 }
-                if (X <= z && z <= Y) {
-                    count++;
+
+                if(X <= z && z <= Y){
+                    cnt++;
                 }
             }
-            sb.append(count).append('\n');
+
+            sb.append(cnt);
+            sb.append('\n');
         }
 
         System.out.print(sb);
     }
 
-    private static long readNumber(BufferedReader br, int length) throws IOException {
-        StringTokenizer st = new StringTokenizer(br.readLine());
-        long value = 0;
-        for (int i = 0; i < length; i++) {
-            value = value * 10 + Integer.parseInt(st.nextToken());
+    private static int readNumber(StringTokenizer st){
+        int num = 0;
+
+        for(int i = 0; i < M; i++){
+            num *= 10;
+            num += Integer.parseInt(st.nextToken());
         }
-        return value;
+
+        return num;
     }
 }
