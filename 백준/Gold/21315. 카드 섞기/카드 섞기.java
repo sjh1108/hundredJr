@@ -41,19 +41,14 @@ class Main {
     private static int[] shuffle(int[] arr, int t, int limit){
         int[] result = new int[N];
 
-        int idx = 0;
         // 2^(K-i+1) 범위 올리기
-        for(int i = limit - t; i < limit; i++){
-            result[idx++] = arr[i];
-        }
+        System.arraycopy(arr, limit - t, result, 0, t);
+            
         // 올리고 남은 뭉치 채우기
-        for(int i = 0; i < limit - t; i++){
-            result[idx++] = arr[i];
-        }
+        System.arraycopy(arr, 0, result, t, limit - t);
         // 원래 뭉치 채우기
-        for(int i = limit; i < N; i++){
-            result[idx++] = arr[i];
-        }
+        System.arraycopy(arr, limit, result, limit, N - limit);
+
 
         if(t > 1){
             result = shuffle(result, t >> 1, t);
